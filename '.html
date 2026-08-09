@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>कृषी-सेवा | स्मार्ट शेती पोर्टल</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #16a34a; border-radius: 4px; }
+    .product-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    .active-tab { border-bottom: 3px solid #16a34a; color: #16a34a; font-weight: bold; }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+
+  <header class="bg-green-800 text-white shadow-lg sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <div class="bg-white text-green-800 p-2 rounded-lg font-bold text-xl">
+          <i class="fas fa-seedling"></i>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black text-amber-400">कृषी<span class="text-white">-सेवा</span></h1>
+          <p class="text-[10px] text-gray-200 tracking-wider">हवामान • पिक सल्ला • जिल्हावार पिके • खरेदी-विक्री</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center space-x-3">
+        <button onclick="openSellModal()" class="bg-amber-500 hover:bg-amber-600 text-green-950 font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm flex items-center shadow">
+          <i class="fas fa-plus-circle mr-1"></i> विका
+        </button>
+        <button id="cart-toggle" class="relative">
+          <i class="fas fa-shopping-basket text-xl"></i>
+          <span id="cart-count" class="absolute -top-2 -right-2 bg-amber-400 text-green-900 text-xs font-bold rounded-full h-4 w-4 flex items-center justify-center">0</span>
+        </button>
+        <button id="auth-btn" class="bg-green-700 hover:bg-green-600 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">
+          <i class="fas fa-user mr-1"></i><span id="auth-btn-text">लॉगिन</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container mx-auto px-4 py-6 space-y-8">
+
+    <section class="bg-white rounded-2xl shadow-md p-5 border border-gray-200">
+      <div class="flex items-center space-x-2 text-green-800 border-b pb-3 mb-4">
+        <i class="fas fa-cloud-sun-rain text-2xl text-amber-500"></i>
+        <h2 class="text-xl font-bold">हवामान अंदाज, पाणी व फवारणी वेळापत्रक</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-blue-50 rounded-xl p-4 border border-blue-200 flex flex-col justify-between">
+          <div>
+            <span class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">आजचे हवामान</span>
+            <h3 class="text-2xl font-bold text-blue-900 mt-2">28°C - हलका पाऊस</h3>
+            <p class="text-xs text-gray-600 mt-1">आद्रता: 80% | वारे: 12 km/h (महाराष्ट्र)</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-blue-200 text-xs text-blue-950">
+            <strong>सल्ला:</strong> पावसाची शक्यता असल्याने पुढील २ दिवस पिकांना रासायनिक फवारणी किंवा खत देणे टाळावे.
+          </div>
+        </div>
+
+        <div class="bg-amber-50 rounded-xl p-4 border border-amber-200 lg:col-span-2">
+          <h4 class="font-bold text-amber-900 text-sm mb-2 flex items-center">
+            <i class="fas fa-flask mr-2 text-amber-600"></i> पिकाचे नियोजन: फवारणी व पाणी कधी द्यावे?
+          </h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-amber-300 text-amber-900">
+                  <th class="py-1">टप्पा (दिवस)</th>
+                  <th class="py-1">पाणी व्यवस्थापन</th>
+                  <th class="py-1">खत / रासायनिक औषध (फवारणी)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-amber-200 text-gray-700">
+                <tr>
+                  <td class="py-1.5 font-semibold">पेरणी/लागवड (1-15 दिवस)</td>
+                  <td>हलके पाणी द्या (तुषार/ठिबक)</td>
+                  <td>19:19:19 (NPK) + हुमणी नियंत्रणासाठी क्लोरोपायरीफॉस</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 font-semibold">शाकीय वाढ (20-40 दिवस)</td>
+                  <td>५ ते ७ दिवसांच्या अंतराने</td>
+                  <td>12:61:0 + अळ्यांसाठी इमॅमेक्टिन बेन्झोएट</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 font-semibold">फुलधारणा (45-60 दिवस)</td>
+                  <td>तणाव देऊ नका, नियमित पाणी</td>
+                  <td>0:52:34 + बोरॉन + अमिनो ॲसिड (फुले गळू नये म्हणून)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-md p-5 border border-gray-200">
+      <div class="flex items-center space-x-2 text-green-800 border-b pb-3 mb-4">
+        <i class="fas fa-mountain text-2xl text-green-600"></i>
+        <h2 class="text-xl font-bold">कोणत्या मातीत कोणते पीक घ्यावे? (जास्त नफा मिळवा)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+          <h3 class="font-bold text-green-900 border-b pb-1 mb-2">1. काळी भारी जमीन (जास्त पाणी धरून ठेवणारी)</h3>
+          <p class="text-xs text-gray-600 mb-2"><strong>योग्य पिके:</strong> कापूस, सोयाबीन, ऊस, हरभरा.</p>
+          <span class="text-[11px] bg-green-100 text-green-800 px-2 py-0.5 rounded font-bold">जास्त नफा: कापूस व सोयाबीन</span>
+        </div>
+
+        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+          <h3 class="font-bold text-green-900 border-b pb-1 mb-2">2. मध्यम तांबडी/मुरुमाड जमीन (पाण्याचा निचरा होणारी)</h3>
+          <p class="text-xs text-gray-600 mb-2"><strong>योग्य पिके:</strong> टोमॅटो, कांदा, भुईमूग, डाळिंब.</p>
+          <span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-bold">जास्त नफा: टोमॅटो व कांदा</span>
+        </div>
+
+        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+          <h3 class="font-bold text-green-900 border-b pb-1 mb-2">3. हलकी/मुरुमाड माती (कमी खोलीची)</h3>
+          <p class="text-xs text-gray-600 mb-2"><strong>योग्य पिके:</strong> बाजरी, मूग, उडीद, मेथी, भाजीपाला.</p>
+          <span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-bold">कमी खर्चात नफा: भाजीपाला</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-md p-5 border border-gray-200">
+      <div class="flex items-center space-x-2 text-green-800 border-b pb-3 mb-4">
+        <i class="fas fa-map-marked-alt text-2xl text-amber-600"></i>
+        <h2 class="text-xl font-bold">महाराष्ट्रातील प्रमुख पिके, फळे व अग्रेसर जिल्हे</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-green-50/50 p-4 rounded-xl border border-green-200">
+          <h3 class="font-bold text-green-900 text-base mb-3 flex items-center">
+            <i class="fas fa-wheat-awn text-green-600 mr-2"></i> प्रमुख पिके व अग्रेसर जिल्हे
+          </h3>
+          <ul class="space-y-2 text-xs text-gray-700">
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>ऊस:</strong> <span class="text-green-800 font-medium">कोल्हापूर, सातारा, अहमदनगर</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>कापूस व तूर:</strong> <span class="text-green-800 font-medium">यवतमाळ, अमरावती</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>सोयाबीन:</strong> <span class="text-green-800 font-medium">लातूर, नागपूर, अमरावती</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>ज्वारी:</strong> <span class="text-green-800 font-medium">सोलापूर, बीड, उस्मानाबाद</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>बाजरी:</strong> <span class="text-green-800 font-medium">अहमदनगर, नाशिक, पुणे</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>तांदूळ (भात):</strong> <span class="text-green-800 font-medium">ठाणे, रायगड, रत्नागिरी, भंडारा</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>हरभरा:</strong> <span class="text-green-800 font-medium">जळगाव, अहमदनगर</span></li>
+          </ul>
+        </div>
+
+        <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-200">
+          <h3 class="font-bold text-amber-900 text-base mb-3 flex items-center">
+            <i class="fas fa-apple-whole text-amber-600 mr-2"></i> प्रमुख भाजीपाला, फळे व जिल्हे
+          </h3>
+          <ul class="space-y-2 text-xs text-gray-700">
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>कांदा:</strong> <span class="text-amber-800 font-medium">नाशिक, पुणे, अहिल्यानगर</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>टोमॅटो व वांगी:</strong> <span class="text-amber-800 font-medium">पुणे, नाशिक, सातारा</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>केळी:</strong> <span class="text-amber-800 font-medium">जळगाव</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>संत्री:</strong> <span class="text-amber-800 font-medium">नागपूर, अमरावती</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>द्राक्षे:</strong> <span class="text-amber-800 font-medium">नाशिक, सांगली</span></li>
+            <li class="bg-white p-2 rounded shadow-sm flex justify-between"><strong>डाळिंब:</strong> <span class="text-amber-800 font-medium">सोलापूर, अहिल्यानगर, सांगली</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-amber-500/10 rounded-2xl p-5 border border-amber-200">
+      <h3 class="text-lg font-bold text-green-900 mb-3 flex items-center">
+        <i class="fas fa-chart-line text-green-700 mr-2"></i> आजचे महाराष्ट्रातील बाजारभाव (Market Rates)
+      </h3>
+      <div id="mandi-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        </div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-md p-5 border border-gray-200">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b pb-3 mb-6 gap-3">
+        <h2 class="text-xl font-bold text-gray-800">शेती बाजार (खरेदी व विक्री)</h2>
+        
+        <div class="flex space-x-4 text-sm font-semibold text-gray-600">
+          <button onclick="filterCategory('all')" id="tab-all" class="active-tab pb-1">सर्व साहित्य</button>
+          <button onclick="filterCategory('crop')" id="tab-crop" class="pb-1 hover:text-green-700">🌾 शेती पिके</button>
+          <button onclick="filterCategory('tool')" id="tab-tool" class="pb-1 hover:text-green-700">🚜 शेती अवजारे</button>
+        </div>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        </div>
+    </section>
+
+  </div>
+
+  <div id="product-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full relative overflow-hidden shadow-2xl">
+      <button id="modal-close" class="absolute top-3 right-3 bg-gray-100 text-gray-600 hover:text-gray-900 rounded-full w-8 h-8 flex items-center justify-center">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+        <img id="modal-image" src="" alt="Product" class="h-56 sm:h-full w-full object-cover">
+        <div class="p-5 flex flex-col justify-between">
+          <div>
+            <span id="modal-badge" class="bg-amber-400 text-green-950 text-[10px] font-bold px-2 py-0.5 rounded">उत्पादन</span>
+            <h3 id="modal-title" class="text-xl font-bold text-gray-800 mt-1">नाव</h3>
+            <p id="modal-description" class="text-xs text-gray-600 my-3">तपशील...</p>
+            <div class="mb-3">
+              <span id="modal-old-price" class="text-xs text-gray-400 line-through mr-1">₹0</span>
+              <span id="modal-price" class="text-xl font-bold text-green-700">₹0</span>
+            </div>
+          </div>
+          <button id="modal-add-btn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm transition">
+            खरेदीसाठी जोडा
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sell-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-xl p-6 max-w-md w-full relative shadow-2xl">
+      <button onclick="closeSellModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+        <i class="fas fa-times text-lg"></i>
+      </button>
+      <h3 class="text-lg font-bold text-green-800 mb-2">शेतातील पीक किंवा अवजार विका</h3>
+      <form onsubmit="handleSellSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="font-semibold block mb-1">प्रकार निवडा</label>
+          <select id="sell-type" class="w-full p-2 border rounded">
+            <option value="crop">शेती पीक (Crop)</option>
+            <option value="tool">शेती अवजार (Tool/Equipment)</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">नाव</label>
+          <input type="text" id="sell-name" required placeholder="उदा. सेंद्रिय टोमॅटो / ट्रॅक्टर" class="w-full p-2 border rounded">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-semibold block mb-1">मूळ भाव (₹)</label>
+            <input type="number" id="sell-old-price" required class="w-full p-2 border rounded">
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">विक्री भाव (₹)</label>
+            <input type="number" id="sell-price" required class="w-full p-2 border rounded">
+          </div>
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">फोटो URL (Image Link)</label>
+          <input type="url" id="sell-image" required placeholder="https://..." class="w-full p-2 border rounded">
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">माहिती</label>
+          <textarea id="sell-desc" rows="2" required class="w-full p-2 border rounded"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-green-950 font-bold py-2 rounded text-sm">
+          पोस्ट करा
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 p-5 overflow-y-auto">
+    <div class="flex justify-between items-center border-b pb-3 mb-4">
+      <h3 class="font-bold text-lg">माझी खरेदी (Cart)</h3>
+      <button id="cart-close" class="text-gray-500"><i class="fas fa-times text-xl"></i></button>
+    </div>
+    <div id="cart-items" class="space-y-3 mb-4"></div>
+    <div class="border-t pt-3">
+      <div class="flex justify-between font-bold text-sm mb-4">
+        <span>एकूण:</span>
+        <span id="cart-total" class="text-green-700">₹0</span>
+      </div>
+      <button id="checkout-btn" class="w-full bg-green-600 text-white font-bold py-2 rounded text-sm">ऑर्डर करा</button>
+    </div>
+  </div>
+
+  <div id="auth-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-xl p-6 max-w-sm w-full relative">
+      <button id="auth-close" class="absolute top-3 right-3 text-gray-400"><i class="fas fa-times"></i></button>
+      <h3 class="text-lg font-bold text-green-900 mb-3">लॉगिन करा</h3>
+      <form onsubmit="handleLogin(event)" class="space-y-3 text-xs">
+        <input type="text" id="user-name-input" required placeholder="शेतकऱ्याचे नाव" class="w-full p-2 border rounded">
+        <input type="text" required placeholder="मोबाईल नंबर" class="w-full p-2 border rounded">
+        <button type="submit" class="w-full bg-green-600 text-white font-bold py-2 rounded text-sm">लॉगिन</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="bg-green-950 text-white py-4 text-center text-xs border-t border-green-900">
+    <p>© 2026 कृषी-सेवा - शेतकरी विकास आणि खरेदी-विक्री केंद्र.</p>
+  </footer>
+
+  <script>
+    let currentUser = null;
+    let currentFilter = 'all';
+
+    // गूगल इमेज सर्च वरून अपडेट केलेल्या ताज्या इमेजेस
+    const mandiRates = [
+      { crop: "टोमॅटो", mandi: "नाशिक", avg: 1500, img: "http://googleusercontent.com/image_collection/image_retrieval/9559016485349340931" },
+      { crop: "कापूस", mandi: "यवतमाळ", avg: 7500, img: "http://googleusercontent.com/image_collection/image_retrieval/7785781913438174223" },
+      { crop: "सोयाबीन", mandi: "लातूर", avg: 4550, img: "https://images.unsplash.com/photo-1599599810694-b5b37304c041?w=200" },
+      { crop: "कांदा", mandi: "नाशिक", avg: 1750, img: "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cf?w=200" }
+    ];
+
+    const products = [
+      { id: 1, type: "crop", name: "ताजे सेंद्रिय टोमॅटो", oldPrice: 1800, price: 1500, image: "http://googleusercontent.com/image_collection/image_retrieval/9559016485349340931", badge: "ताजी आवक", description: "शेतकऱ्यांच्या शेतातून थेट काढलेले उच्च दर्जाचे टोमॅटो (प्रति क्विंटल)." },
+      { id: 2, type: "tool", name: "महिंद्रा ट्रॅक्टर 575", oldPrice: 480000, price: 435000, image: "http://googleusercontent.com/image_collection/image_retrieval/7942230373438582192", badge: "उत्कृष्ट अट", description: "45 HP इंजिन, उत्तम कंडिशन, सर्व कागदपत्रे पूर्ण." },
+      { id: 3, type: "crop", name: "शुद्ध पांढरा कापूस", oldPrice: 8000, price: 7500, image: "http://googleusercontent.com/image_collection/image_retrieval/7785781913438174223", badge: "A-1 क्वालिटी", description: "उत्कृष्ट लांब धाग्याचा शुद्ध कापूस (प्रति क्विंटल)." },
+      { id: 4, type: "crop", name: "ताजा ऊस (Sugarcane)", oldPrice: 3200, price: 3000, image: "http://googleusercontent.com/image_collection/image_retrieval/17092265587074707115", badge: "साखर कारखाना विशेष", description: "कोल्हापूर/सातारा परिसरातील उत्तम प्रतिचा रसदार ऊस." },
+      { id: 5, type: "tool", name: "रोटाव्हेटर 6 फूट", oldPrice: 115000, price: 98000, image: "https://images.unsplash.com/photo-1589923188900-85dae523342b?w=400", badge: "नवीन मॉडल", description: "6 फूट साईज, मल्टी स्पीड गिअरबॉक्स, मजबूत बनावट." },
+      { id: 6, type: "tool", name: "बॅटरी फवारणी पंप", oldPrice: 4500, price: 3200, image: "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?w=400", badge: "बेस्ट सेलर", description: "16 लिटर क्षमता, डबल बॅटरी, हाय प्रेशर पंप." }
+    ];
+
+    function renderMandiRates() {
+      document.getElementById('mandi-grid').innerHTML = mandiRates.map(r => `
+        <div class="bg-white rounded-lg p-2.5 border border-amber-200 flex items-center space-x-2">
+          <img src="${r.img}" alt="${r.crop}" class="w-10 h-10 rounded object-cover">
+          <div>
+            <h4 class="font-bold text-xs">${r.crop} (${r.mandi})</h4>
+            <p class="text-[11px] font-extrabold text-green-700">₹${r.avg}/क्विंटल</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCategory(cat) {
+      currentFilter = cat;
+      ['all', 'crop', 'tool'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.remove('active-tab');
+      });
+      document.getElementById(`tab-${cat}`).classList.add('active-tab');
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const filtered = currentFilter === 'all' ? products : products.filter(p => p.type === currentFilter);
+      document.getElementById('products-grid').innerHTML = filtered.map(p => `
+        <div class="product-card bg-white rounded-xl shadow border border-gray-100 overflow-hidden flex flex-col justify-between">
+          <div onclick="openProductModal(${p.id})" class="cursor-pointer">
+            <div class="relative">
+              <img src="${p.image}" class="w-full h-40 object-cover">
+              <span class="absolute top-2 right-2 bg-amber-400 text-green-950 text-[10px] font-bold px-2 py-0.5 rounded">${p.badge}</span>
+            </div>
+            <div class="p-3">
+              <h4 class="font-bold text-sm text-gray-800">${p.name}</h4>
+              <p class="text-[11px] text-gray-500 line-clamp-2 mt-1">${p.description}</p>
+            </div>
+          </div>
+          <div class="p-3 border-t flex justify-between items-center bg-gray-50">
+            <div>
+              <span class="text-[10px] text-gray-400 line-through">₹${p.oldPrice.toLocaleString('en-IN')}</span>
+              <span class="font-bold text-green-700 text-sm block">₹${p.price.toLocaleString('en-IN')}</span>
+            </div>
+            <button onclick="cart.addItem(${p.id})" class="bg-green-600 hover:bg-green-700 text-white w-8 h-8 rounded-lg flex items-center justify-center">
+              <i class="fas fa-plus text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Modal, Cart & Auth Handlers
+    let selectedModalProductId = null;
+    function openProductModal(id) {
+      const p = products.find(i => i.id === id);
+      if(!p) return;
+      selectedModalProductId = p.id;
+      document.getElementById('modal-image').src = p.image;
+      document.getElementById('modal-title').textContent = p.name;
+      document.getElementById('modal-description').textContent = p.description;
+      document.getElementById('modal-old-price').textContent = `₹${p.oldPrice}`;
+      document.getElementById('modal-price').textContent = `₹${p.price}`;
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('modal-close').addEventListener('click', () => document.getElementById('product-modal').classList.add('hidden'));
+    document.getElementById('modal-add-btn').addEventListener('click', () => {
+      if(selectedModalProductId) {
+        cart.addItem(selectedModalProductId);
+        document.getElementById('product-modal').classList.add('hidden');
+      }
+    });
+
+    function openSellModal() {
+      if(!currentUser) return alert("कृपया आधी लॉगिन करा!");
+      document.getElementById('sell-modal').classList.remove('hidden');
+    }
+    function closeSellModal() { document.getElementById('sell-modal').classList.add('hidden'); }
+
+    function handleSellSubmit(e) {
+      e.preventDefault();
+      const newProd = {
+        id: products.length + 1,
+        type: document.getElementById('sell-type').value,
+        name: document.getElementById('sell-name').value,
+        oldPrice: parseFloat(document.getElementById('sell-old-price').value),
+        price: parseFloat(document.getElementById('sell-price').value),
+        image: document.getElementById('sell-image').value,
+        badge: "शेतकरी विक्री",
+        description: document.getElementById('sell-desc').value
+      };
+      products.unshift(newProd);
+      renderProducts();
+      closeSellModal();
+      alert("तुमचे उत्पादन विक्रीसाठी जोडले गेले!");
+    }
+
+    const cart = {
+      items: [],
+      addItem(id) {
+        const item = products.find(p => p.id === id);
+        const exist = this.items.find(i => i.id === id);
+        if(exist) exist.qty++;
+        else this.items.push({...item, qty: 1});
+        this.updateUI();
+      },
+      updateUI() {
+        const count = this.items.reduce((s, i) => s + i.qty, 0);
+        const total = this.items.reduce((s, i) => s + (i.price * i.qty), 0);
+        document.getElementById('cart-count').textContent = count;
+        document.getElementById('cart-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+        document.getElementById('cart-items').innerHTML = this.items.map(i => `
+          <div class="flex justify-between items-center text-xs border-b pb-2">
+            <div>
+              <h5 class="font-bold">${i.name}</h5>
+              <p class="text-green-700 font-semibold">₹${i.price} x ${i.qty}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    };
+
+    document.getElementById('cart-toggle').addEventListener('click', () => document.getElementById('cart-sidebar').classList.remove('translate-x-full'));
+    document.getElementById('cart-close').addEventListener('click', () => document.getElementById('cart-sidebar').classList.add('translate-x-full'));
+    document.getElementById('auth-btn').addEventListener('click', () => document.getElementById('auth-modal').classList.remove('hidden'));
+    document.getElementById('auth-close').addEventListener('click', () => document.getElementById('auth-modal').classList.add('hidden'));
+
+    function handleLogin(e) {
+      e.preventDefault();
+      currentUser = document.getElementById('user-name-input').value;
+      document.getElementById('auth-btn-text').textContent = currentUser;
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    renderMandiRates();
+    renderProducts();
+  </script>
+</body>
+</html>
